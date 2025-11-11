@@ -1,0 +1,39 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36203.30
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SolidWorks.TaskpaneCalculator", "SolidWorks.TaskpaneCalculator.csproj", "{4ED36076-EBCF-42EF-90D8-21BEAF2A523D}"
+EndProject
+Project("{930C7802-8A8C-48F9-8165-68863BCCD9DD}") = "CalculatorInstaller", "CalculatorInstaller\CalculatorInstaller.wixproj", "{1258f460-9fb3-4b9f-821d-12e4a752f3a0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4ED36076-EBCF-42EF-90D8-21BEAF2A523D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4ED36076-EBCF-42EF-90D8-21BEAF2A523D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4ED36076-EBCF-42EF-90D8-21BEAF2A523D}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{4ED36076-EBCF-42EF-90D8-21BEAF2A523D}.Debug|x64.Build.0 = Debug|Any CPU
+		{4ED36076-EBCF-42EF-90D8-21BEAF2A523D}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{4ED36076-EBCF-42EF-90D8-21BEAF2A523D}.Debug|x86.Build.0 = Debug|Any CPU
+		{4ED36076-EBCF-42EF-90D8-21BEAF2A523D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4ED36076-EBCF-42EF-90D8-21BEAF2A523D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4ED36076-EBCF-42EF-90D8-21BEAF2A523D}.Release|x64.ActiveCfg = Release|Any CPU
+		{4ED36076-EBCF-42EF-90D8-21BEAF2A523D}.Release|x64.Build.0 = Release|Any CPU
+		{4ED36076-EBCF-42EF-90D8-21BEAF2A523D}.Release|x86.ActiveCfg = Release|Any CPU
+		{4ED36076-EBCF-42EF-90D8-21BEAF2A523D}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FFEAAB6A-7C88-4637-9D49-64EA08E49905}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"
+     xmlns:util="http://schemas.microsoft.com/wix/UtilExtension">
+
+    <!-- 
+    Product Information:
+    - Id: A unique GUID for the product. CHANGE THIS FOR EVERY MAJOR UPGRADE.
+    - Name: The name of the application.
+    - Language: The installer language. 1033 is for English (United States).
+    - Version: The product version. Follow semantic versioning (Major.Minor.Patch).
+    - Manufacturer: Your company or developer name.
+    - UpgradeCode: A unique GUID for the product family. DO NOT CHANGE THIS.
+    -->
+    <Product Id="*"
+             Name="SolidWorks Taskpane Calculator"
+             Language="1033"
+             Version="1.0.0"
+             Manufacturer="Your Company"
+             UpgradeCode="8C6E7B52-9C3E-45D2-A3B6-7E5E0B9C3F12">
+
+        <Package InstallerVersion="200" Compressed="yes" InstallScope="perMachine" />
+
+        <!-- Disallow downgrades -->
+        <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+
+        <!-- Define the application's icon for Add/Remove Programs -->
+        <Icon Id="icon.ico" SourceFile="..\UI\calculator.ico"/>
+        <Property Id="ARPPRODUCTICON" Value="icon.ico" />
+
+        <MediaTemplate EmbedCab="yes" />
+
+        <!-- Directory Structure -->
+        <Directory Id="TARGETDIR" Name="SourceDir">
+            <Directory Id="ProgramFilesFolder">
+                <Directory Id="INSTALLFOLDER" Name="SW Taskpane Calculator">
+                    <!-- This is where the add-in DLL will be installed -->
+                </Directory>
+            </Directory>
+        </Directory>
+
+        <!-- Component and File Definitions -->
+        <DirectoryRef Id="INSTALLFOLDER">
+            <Component Id="ProductComponent" Guid="*">
+                <!-- 
+                The main add-in DLL.
+                - KeyPath='yes': This file is the key for this component. If it's missing, the installer will try to repair it.
+                - Assembly='.net': This tells WiX it's a .NET assembly.
+                - AssemblyApplication: The GUID of the .NET assembly. This is used for strong assembly registration.
+                -->
+                <File Id="SolidWorks.TaskpaneCalculator.dll"
+                      Name="SolidWorks.TaskpaneCalculator.dll"
+                      Source="..\bin\Release\SolidWorks.TaskpaneCalculator.dll"
+                      KeyPath="yes"
+                      Assembly=".net" />
+
+                <!-- 
+                Custom Actions for COM Registration.
+                We use RegAsm.exe from the .NET Framework to register the add-in.
+                -->
+                <RegistryValue Root="HKCR" Key="CLSID\{7C6E7B52-9C3E-45D2-A3B6-7E5E0B9C3F11}\Implemented Categories\{64A562EC-3853-4536-835E-3C0B58D7D403}" Value="SolidWorks Add-in" Type="string" Action="write" />
+                <RegistryValue Root="HKCR" Key="CLSID\{7C6E7B52-9C3E-45D2-A3B6-7E5E0B9C3F11}\Implemented Categories\{64A562EC-3853-4536-835E-3C0B58D7D404}" Value="SolidWorks Taskpane" Type="string" Action="write" />
+            </Component>
+        </DirectoryRef>
+
+        <!-- Feature Definition -->
+        <Feature Id="ProductFeature" Title="Main Application" Level="1">
+            <ComponentRef Id="ProductComponent" />
+        </Feature>
+
+        <!-- Custom Actions to Register/Unregister the COM Add-in -->
+        <CustomAction Id="RegisterAddin"
+                      Directory="INSTALLFOLDER"
+                      ExeCommand="&quot;[WindowsFolder]Microsoft.NET\Framework\v4.0.30319\RegAsm.exe&quot; &quot;[#SolidWorks.TaskpaneCalculator.dll]&quot; /codebase"
+                      Execute="deferred"
+                      Impersonate="no"
+                      Return="check" />
+
+        <CustomAction Id="UnregisterAddin"
+                      Directory="INSTALLFOLDER"
+                      ExeCommand="&quot;[WindowsFolder]Microsoft.NET\Framework\v4.0.30319\RegAsm.exe&quot; &quot;[#SolidWorks.TaskpaneCalculator.dll]&quot; /unregister"
+                      Execute="deferred"
+                      Impersonate="no"
+                      Return="check" />
+
+        <!-- Installation Sequence -->
+        <InstallExecuteSequence>
+            <Custom Action="RegisterAddin" After="InstallFiles">NOT Installed</Custom>
+            <Custom Action="UnregisterAddin" Before="RemoveFiles">Installed AND NOT UPGRADINGPRODUCTCODE</Custom>
+        </InstallExecuteSequence>
+
+    </Product>
+</Wix>
